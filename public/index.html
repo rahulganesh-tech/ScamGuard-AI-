@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScamGuard AI — Detect, Explain &amp; Prevent Digital Scams</title>
+  <meta name="description" content="Paste a suspicious message, email, or link and get an instant risk assessment with clear reasons and safe next steps." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🛡️</span>
+        <span class="brand-name">ScamGuard AI</span>
+      </div>
+      <p class="tagline">Detect, explain &amp; prevent digital scams — in seconds.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="panel" aria-labelledby="scan-heading">
+      <h1 id="scan-heading">Is this message a scam?</h1>
+      <p class="panel-sub">
+        Paste a suspicious SMS, WhatsApp message, email, or link below. ScamGuard AI
+        explains exactly why it looks risky and what to do next — no login required.
+      </p>
+
+      <form id="scan-form" novalidate>
+        <div class="field">
+          <label for="content">Paste the message, email, or link</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="6"
+            maxlength="4000"
+            placeholder="e.g. Dear Customer, your account will be blocked in 24 hours. Click here to verify..."
+            required
+          ></textarea>
+          <div class="field-foot">
+            <span id="char-count" class="char-count">0 / 4000</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="contentType">Content type</label>
+            <select id="contentType" name="contentType">
+              <option>SMS / WhatsApp message</option>
+              <option>Email</option>
+              <option>Website or link</option>
+              <option>Social media message</option>
+              <option>Phone call (transcribed)</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="claimedSender">Claimed sender <span class="optional">(optional)</span></label>
+            <input id="claimedSender" name="claimedSender" type="text" maxlength="200" placeholder="e.g. SBI Bank, Amazon, HR Dept" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="scan-btn" class="btn btn-primary">
+            <span class="btn-label">Scan for risk</span>
+          </button>
+          <button type="button" id="demo-btn" class="btn btn-secondary">Try demo</button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="status-region" class="status-region" aria-live="polite">
+      <div id="loading-state" class="state loading-state" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Analyzing content for risk signals…</p>
+      </div>
+
+      <div id="error-state" class="state error-state" role="alert" hidden>
+        <p id="error-message"></p>
+      </div>
+
+      <div id="empty-state" class="state empty-state">
+        <p>Paste something above, or press <strong>Try demo</strong> to see a sample result.</p>
+      </div>
+    </section>
+
+    <section id="result-section" class="result-section" hidden aria-labelledby="result-heading">
+      <div id="source-notice" class="source-notice" hidden></div>
+
+      <div class="result-grid">
+        <div class="card verdict-card">
+          <h2 id="result-heading">Assessment</h2>
+          <div id="verdict-badge" class="verdict-badge"></div>
+
+          <h3>Why it looks this way</h3>
+          <ul id="red-flags-list" class="red-flags-list"></ul>
+        </div>
+
+        <div class="card signal-card">
+          <h2>Scam Signal Score</h2>
+          <p class="card-sub">
+            A separate, rule-based check of common public scam patterns — computed
+            entirely in your browser, not by the AI, so the number is auditable.
+          </p>
+          <div class="score-display">
+            <div id="score-ring" class="score-ring" role="img" aria-label="Scam signal score">
+              <span id="score-value">0</span>
+            </div>
+            <span id="score-label" class="score-label-text"></span>
+          </div>
+          <ul id="score-breakdown" class="score-breakdown"></ul>
+        </div>
+      </div>
+
+      <div class="card actions-card">
+        <h2>What to do next</h2>
+        <ol id="action-steps-list" class="action-steps-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        ScamGuard AI is a decision-support tool, not a legal authority — always verify
+        with the official organization directly. Report scams to the
+        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">National Cyber Crime Reporting Portal</a>
+        or call <strong>1930</strong>.
+      </p>
+      <p class="credit">Built for PromptWars × Sphoorthy Engineering College — AI Scam Shield challenge.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

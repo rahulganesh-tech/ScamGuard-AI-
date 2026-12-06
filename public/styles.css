@@ -1,0 +1,454 @@
+/*
+  ScamGuard AI palette — contrast ratios below were computed numerically
+  with the WCAG relative-luminance formula (scripted check, not eyeballed)
+  before being written here. All text pairs meet WCAG AA (>= 4.5:1 normal
+  text); the border color meets the >= 3:1 non-text UI-component minimum.
+
+  body text #111827 on bg #f7f9fb:            16.81:1
+  muted text #4b5563 on bg #f7f9fb:             7.16:1
+  muted text #4b5563 on surface #ffffff:        7.56:1
+  white text on primary #1d4ed8:                6.70:1
+  primary #1d4ed8 on white:                     6.70:1
+  white brand text on header #0f172a:          17.85:1
+  tagline #cbd5e1 on header #0f172a:           12.02:1
+  safe text #1b5e20 on safe bg #e8f5e9:          7.00:1
+  some-risk text #7a4a00 on bg #fff3cd:          6.75:1
+  high-risk text #8b1c13 on bg #fdecea:          8.08:1
+  ghost btn text #374151 on bg #f7f9fb:          9.77:1
+  secondary btn text #0f172a on bg #e2e8f0:     14.48:1
+  footer text #cbd5e1 on footer #0f172a:        12.02:1
+  footer link #93c5fd on footer #0f172a:         9.90:1
+  border #64748b on bg #f7f9fb (non-text, 3:1 min): 4.51:1
+*/
+
+:root {
+  --bg: #f7f9fb;
+  --surface: #ffffff;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --border: #64748b;
+  --border-soft: #cbd5e1;
+  --header-bg: #0f172a;
+
+  --safe-bg: #e8f5e9;
+  --safe-text: #1b5e20;
+  --some-risk-bg: #fff3cd;
+  --some-risk-text: #7a4a00;
+  --high-risk-bg: #fdecea;
+  --high-risk-text: #8b1c13;
+
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header */
+.site-header {
+  background: var(--header-bg);
+  color: #fff;
+  padding: 28px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.brand-mark {
+  font-size: 1.6rem;
+}
+.tagline {
+  color: #cbd5e1;
+  margin: 6px 0 0;
+  font-size: 1rem;
+}
+
+/* Main */
+main.wrap {
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.panel-sub {
+  color: var(--text-muted);
+  margin: 0 0 20px;
+}
+
+.field {
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+textarea,
+select,
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+textarea:focus,
+select:focus,
+input[type="text"]:focus,
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.field-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.char-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.field-row .field {
+  min-width: 220px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #374151;
+  border-color: var(--border);
+}
+.btn-ghost:hover {
+  background: #eef2f6;
+}
+
+/* Status region */
+.status-region {
+  margin-top: 20px;
+}
+
+.state {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* [hidden] must win over the flex/grid display below it sets when visible,
+   since both have equal CSS specificity and source order would otherwise
+   let the later rule show an element the hidden attribute is meant to hide. */
+.state[hidden] {
+  display: none !important;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border-soft);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-state {
+  background: var(--high-risk-bg);
+  color: var(--high-risk-text);
+  border: 1px solid #f3b9b0;
+  font-weight: 600;
+}
+
+.empty-state {
+  background: transparent;
+}
+
+/* Results */
+.result-section {
+  margin-top: 24px;
+}
+
+.source-notice {
+  background: var(--some-risk-bg);
+  color: var(--some-risk-text);
+  border: 1px solid #f0dca0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+.card-sub {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: -4px;
+}
+
+.verdict-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.verdict-badge.safe {
+  background: var(--safe-bg);
+  color: var(--safe-text);
+}
+.verdict-badge.some-risk {
+  background: var(--some-risk-bg);
+  color: var(--some-risk-text);
+}
+.verdict-badge.high-risk {
+  background: var(--high-risk-bg);
+  color: var(--high-risk-text);
+}
+
+.red-flags-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.red-flags-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border-soft);
+}
+.red-flags-list li:first-child {
+  border-top: none;
+}
+.red-flags-list .flag-name {
+  font-weight: 700;
+  display: block;
+}
+.red-flags-list .flag-quote {
+  display: block;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 4px 0;
+  padding: 6px 10px;
+  background: var(--bg);
+  border-left: 3px solid var(--border);
+  border-radius: 4px;
+}
+.red-flags-list .flag-why {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 16px;
+}
+
+.score-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border: 6px solid var(--border-soft);
+  flex-shrink: 0;
+}
+.score-ring.safe { border-color: var(--safe-text); color: var(--safe-text); }
+.score-ring.some-risk { border-color: var(--some-risk-text); color: var(--some-risk-text); }
+.score-ring.high-risk { border-color: var(--high-risk-text); color: var(--high-risk-text); }
+
+.score-label-text {
+  font-weight: 700;
+}
+
+.score-breakdown {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.score-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+.score-breakdown li:first-child {
+  border-top: none;
+}
+.score-breakdown .pts {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.action-steps-list {
+  margin: 0;
+  padding-left: 22px;
+}
+.action-steps-list li {
+  padding: 4px 0;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--header-bg);
+  color: #cbd5e1;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 0.88rem;
+}
+.site-footer a {
+  color: #93c5fd;
+}
+.credit {
+  color: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

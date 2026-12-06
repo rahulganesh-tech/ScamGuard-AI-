@@ -1,0 +1,30 @@
+{
+  "name": "scamguard-ai",
+  "version": "1.0.0",
+  "description": "ScamGuard AI — GenAI scam shield that detects, explains, and helps users safely respond to phishing messages, fraudulent offers, and social-engineering attempts.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node server/dev.js",
+    "start": "node server/dev.js",
+    "test": "node --test test/plan.test.js"
+  },
+  "keywords": [
+    "genai",
+    "gemini",
+    "scam-detection",
+    "digital-safety",
+    "hackathon",
+    "promptwars"
+  ],
+  "author": "Rahul Ganesh S K",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rahulganesh-tech/ScamGuard-AI-.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
